@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajedrez ♟ — Chess Game</title>
+  <meta name="description" content="Juego de ajedrez completo en JavaScript con IA minimax, movimientos especiales y diseño premium." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <h1>♟ Ajedrez</h1>
+    <p>Chess · Clásico de estrategia</p>
+  </header>
+
+  <!-- ===== Main layout ===== -->
+  <main>
+
+    <!-- Left sidebar -->
+    <aside class="sidebar">
+
+      <!-- Turn + advantage -->
+      <div class="card">
+        <div class="card-title">Estado</div>
+        <div class="turn-row">
+          <div class="turn-dot white-turn" id="turn-indicator"></div>
+          <span id="turn-color">Turno: Blancas</span>
+        </div>
+        <div class="advantage-bar" id="advantage-bar"></div>
+        <div id="advantage-text">Igualado</div>
+      </div>
+
+      <!-- Captured pieces -->
+      <div class="card">
+        <div class="card-title">Piezas capturadas</div>
+        <div class="captured-section">Por blancas</div>
+        <div class="captured-pieces" id="captured-white">—</div>
+        <div class="captured-section" style="margin-top:0.5rem">Por negras</div>
+        <div class="captured-pieces" id="captured-black">—</div>
+      </div>
+
+      <!-- Move history -->
+      <div class="card">
+        <div class="card-title">Historial de movimientos</div>
+        <div id="move-history"></div>
+      </div>
+
+    </aside>
+
+    <!-- Board center -->
+    <section class="board-area">
+      <div id="ai-thinking" class="ai-thinking">IA pensando…</div>
+      <div id="board" role="grid" aria-label="Tablero de ajedrez"></div>
+    </section>
+
+    <!-- Right sidebar -->
+    <aside class="sidebar">
+
+      <!-- Controls -->
+      <div class="card">
+        <div class="card-title">Controles</div>
+        <div class="controls">
+          <button class="btn btn-primary" id="btn-new-game">♻ Nueva partida</button>
+          <button class="btn" id="btn-undo">↩ Deshacer</button>
+          <button class="btn" id="btn-flip">⇅ Rotar tablero</button>
+        </div>
+      </div>
+
+      <!-- AI settings -->
+      <div class="card">
+        <div class="card-title">Inteligencia Artificial</div>
+        <div class="controls">
+
+          <div class="toggle-row">
+            <span class="toggle-label">Jugar vs IA</span>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-ai" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <label for="ai-color">IA juega como</label>
+            <select id="ai-color">
+              <option value="b">Negras (IA)</option>
+              <option value="w">Blancas (IA)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="difficulty">Dificultad</label>
+            <select id="difficulty">
+              <option value="easy">Fácil</option>
+              <option value="medium">Medio</option>
+              <option value="hard" selected>Difícil</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="card">
+        <div class="card-title">Leyenda</div>
+        <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.8;">
+          <div>🟡 Cuadrado seleccionado</div>
+          <div>🟤 Último movimiento</div>
+          <div>🔴 Rey en jaque</div>
+          <div>⚫ Movimiento posible</div>
+          <div>⭕ Captura posible</div>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- ===== Promotion Modal ===== -->
+  <div class="modal-overlay" id="promotion-modal" role="dialog" aria-modal="true" aria-label="Selecciona pieza para promoción">
+    <div class="modal-box">
+      <h2>Promoción</h2>
+      <p>Elige la pieza a la que promover tu peón</p>
+      <div class="promo-pieces"></div>
+    </div>
+  </div>
+
+  <!-- ===== Game Over Modal ===== -->
+  <div class="modal-overlay" id="game-over-modal" role="dialog" aria-modal="true" aria-label="Fin del juego">
+    <div class="modal-box">
+      <h2 id="game-over-title">¡Jaque Mate!</h2>
+      <p id="game-over-msg">Las blancas ganan. 🏆</p>
+      <button class="btn btn-primary" id="btn-play-again" style="width:auto;padding:0.6rem 2rem;margin:0 auto;">
+        Jugar de nuevo
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Entry point ===== -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
